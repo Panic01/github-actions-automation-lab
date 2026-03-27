@@ -1,0 +1,17 @@
+name: Mi Primer Flujo de Automatizacion
+
+on: [push]
+
+jobs:
+  ejercicio-it:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Ejecutar PowerShell
+        shell: pwsh
+        run: |
+          Write-Host "¡Hola desde GitHub Actions para el equipo de IT de Coral Hospitality!"
+          $Fecha = Get-Date
+          Write-Host "La automatizacion se ejecuto exitosamente el: $Fecha"
